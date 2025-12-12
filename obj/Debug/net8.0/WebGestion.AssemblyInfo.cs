@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebGestion")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+111944db339af0a4274dc7acf843158e37ec4ff4")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebGestion")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebGestion")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
