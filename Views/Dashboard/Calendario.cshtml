@@ -1,0 +1,153 @@
+﻿@using System
+@using WebGestion.Models
+@model List<Examen>
+
+@{
+    ViewData["Title"] = "Calendario & Material";
+    var mesActual = DateTime.Now.ToString("MMMM yyyy").ToUpper();
+}
+
+<style>
+    /* Estilos Base (Reciclados para coherencia) */
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+    
+    :root {
+        --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        --neon-cyan: #00f3ff;
+        --neon-pink: #ff0080;
+        --neon-purple: #b026ff;
+        --glass: rgba(255, 255, 255, 0.05);
+        --text-white: #ffffff;
+    }
+
+    body { background: var(--bg-gradient); color: var(--text-white); font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+    
+    .btn-back { color: var(--neon-cyan); text-decoration: none; border: 1px solid var(--neon-cyan); padding: 8px 20px; border-radius: 50px; font-weight: bold; transition: 0.3s; display:inline-block; margin-bottom: 20px; }
+    .btn-back:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 15px var(--neon-cyan); }
+
+    /* CALENDARIO ESTILO GRID */
+    .calendar-container {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+
+    .calendar-header { text-align: center; margin-bottom: 20px; color: var(--neon-cyan); font-weight: 900; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px; }
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        text-align: center;
+    }
+
+    .day-name { font-weight: bold; color: rgba(255,255,255,0.5); padding-bottom: 10px; }
+    
+    .day-cell {
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 10px;
+        font-size: 0.9rem;
+        position: relative;
+        transition: 0.3s;
+    }
+    
+    .day-cell:hover { background: rgba(255,255,255,0.1); }
+    .day-cell.today { border: 1px solid var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+
+    .event-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background-color: var(--neon-pink);
+        margin-top: 5px;
+        box-shadow: 0 0 5px var(--neon-pink);
+    }
+
+    /* SECCIÓN MATERIALES */
+    .material-card {
+        background: var(--glass);
+        border-left: 4px solid var(--neon-purple);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: 0.3s;
+    }
+    .material-card:hover { transform: translateX(5px); background: rgba(255,255,255,0.1); }
+
+    .resource-link {
+        display: inline-block;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        margin-right: 5px;
+        margin-top: 10px;
+        text-decoration: none;
+        transition: 0.2s;
+    }
+    .resource-link:hover { background: var(--neon-purple); color: white; }
+
+</style>
+
+<div class="container py-5">
+    <a href="@Url.Action("Index", "Dashboard")" class="btn-back">← Volver</a>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="calendar-container">
+                <div class="calendar-header">📅 @mesActual</div>
+                
+                <div class="calendar-grid">
+                    <div class="day-name">LU</div><div class="day-name">MA</div><div class="day-name">MI</div>
+                    <div class="day-name">JU</div><div class="day-name">VI</div><div class="day-name">SA</div>
+                    <div class="day-name">DO</div>
+
+                    @for (int i = 1; i <= 30; i++)
+                    {
+                        // Buscamos si hay examen este día (simulando que estamos en el mes actual)
+                        // Esto es solo visual para el ejemplo
+                        bool hayExamen = Model.Any(e => e.Fecha.Day == i && e.Fecha.Month == DateTime.Now.Month);
+                        bool esHoy = (i == DateTime.Now.Day);
+
+                        <div class="day-cell @(esHoy ? "today" : "")">
+                            <span style="font-weight:bold;">@i</span>
+                            @if (hayExamen)
+                            {
+                                <div class="event-dot" title="Examen este día"></div>
+                                <span style="font-size:0.6rem; color:var(--neon-pink);">EXAMEN</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <h3 class="mb-4" style="font-weight:900; text-transform:uppercase;">
+                📚 Material de <span style="color:var(--neon-purple);">Estudio</span>
+            </h3>
+
+            @foreach (var examen in Model.Where(x => x.Fecha >= DateTime.Now).Take(4))
+            {
+                <div class="material-card">
+                    <h5 style="font-weight:bold; margin:0;">@examen.Materia</h5>
+                    <p style="font-size:0.85rem; opacity:0.7; margin-bottom:5px;">@examen.Temas</p>
+                    
+                    <div>
+                        <a href="#" class="resource-link">📄 Guía PDF</a>
+                        <a href="#" class="resource-link">🎥 Clase Grabada</a>
+                        <a href="#" class="resource-link">💻 Código</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
