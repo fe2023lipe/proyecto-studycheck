@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Nueva Misión";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+    :root { --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29); --neon-green: #00ff41; --glass: rgba(255, 255, 255, 0.1); color: white; font-family: 'Montserrat'; }
+    body { background: var(--bg-gradient); min-height: 100vh; }
+
+    .form-card {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--neon-green);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 600px;
+        margin: 50px auto;
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    }
+
+    .form-control {
+        background: rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        border-radius: 10px;
+        padding: 10px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    label { font-weight: bold; margin-bottom: 5px; display: block; color: var(--neon-green); }
+
+    .btn-save {
+        background: var(--neon-green);
+        color: black;
+        font-weight: 900;
+        border: none;
+        padding: 15px;
+        width: 100%;
+        border-radius: 50px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .btn-save:hover { box-shadow: 0 0 20px var(--neon-green); transform: scale(1.02); }
+</style>
+
+<div class="container">
+    <div class="form-card">
+        <h2 class="text-center mb-4" style="text-transform: uppercase; font-weight: 900;">➕ Agregar Nueva Misión</h2>
+        
+        <form asp-action="CrearExamen" method="post">
+            <label>Nombre de la Materia</label>
+            <input type="text" name="materia" class="form-control" placeholder="Ej: Física Cuántica" required />
+
+            <label>Fecha y Hora</label>
+            <input type="datetime-local" name="fecha" class="form-control" required />
+
+            <label>Lugar / Sala</label>
+            <input type="text" name="lugar" class="form-control" placeholder="Ej: Aula 204" />
+
+            <label>Temas a estudiar</label>
+            <input type="text" name="temas" class="form-control" placeholder="Ej: Capítulos 1 al 4" />
+
+            <label>Prioridad</label>
+            <select name="prioridad" class="form-control">
+                <option value="Alta">Alta 🔥</option>
+                <option value="Media">Media ⚠️</option>
+                <option value="Baja">Baja 👍</option>
+            </select>
+
+            <button type="submit" class="btn-save">Guardar Misión</button>
+        </form>
+        
+        <div class="text-center mt-3">
+            <a href="@Url.Action("Misiones", "Dashboard")" style="color: white;">Cancelar</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+﻿@using WebGestion.Controllers
+@model List<EvaluacionPasada>
+
+@{
+    ViewData["Title"] = "Historial de Notas";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        --neon-blue: #00f3ff;
+        --neon-green: #00ff41;
+        --neon-red: #ff0055;
+        --neon-yellow: #fcee0a;
+        --glass: rgba(255, 255, 255, 0.05);
+        --text-white: #ffffff;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-white);
+        font-family: 'Montserrat', sans-serif;
+        min-height: 100vh;
+    }
+
+    .header-container { text-align: center; margin-bottom: 40px; }
+    .btn-back { color: var(--neon-blue); text-decoration: none; border: 1px solid var(--neon-blue); padding: 10px 20px; border-radius: 50px; font-weight: bold; transition: 0.3s; }
+    .btn-back:hover { background: var(--neon-blue); color: #000; box-shadow: 0 0 15px var(--neon-blue); }
+
+    /* TARJETA DE NOTA */
+    .grade-card {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.2s;
+    }
+    .grade-card:hover { transform: scale(1.02); background: rgba(255,255,255,0.1); }
+
+    .grade-number { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+    .grade-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+
+    /* COLORES POR NOTA */
+    .nota-excelente { border-right: 5px solid var(--neon-blue); color: var(--neon-blue); }
+    .nota-buena { border-right: 5px solid var(--neon-green); color: var(--neon-green); }
+    .nota-regular { border-right: 5px solid var(--neon-yellow); color: var(--neon-yellow); }
+    .nota-mala { border-right: 5px solid var(--neon-red); color: var(--neon-red); }
+
+</style>
+
+<div class="container py-5">
+    <a href="@Url.Action("Index", "Dashboard")" class="btn-back">← Volver al Panel</a>
+
+    <div class="header-container mt-4">
+        <h1 class="display-4" style="font-weight: 900; text-transform: uppercase;">
+            Evaluaciones <span style="color: var(--neon-blue);">Superadas</span>
+        </h1>
+        <p>Tu historial de batalla académico</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            // Lógica de colores según la nota (Escala 1.0 a 7.0)
+            string claseColor = "nota-regular";
+            string colorHex = "var(--neon-yellow)";
+
+            if (item.Nota >= 6.0) { claseColor = "nota-excelente"; colorHex = "var(--neon-blue)"; }
+            else if (item.Nota >= 5.0) { claseColor = "nota-buena"; colorHex = "var(--neon-green)"; }
+            else if (item.Nota < 4.0) { claseColor = "nota-mala"; colorHex = "var(--neon-red)"; }
+
+            <div class="grade-card @claseColor">
+                <div>
+                    <h3 style="margin: 0; font-weight: bold;">@item.Materia</h3>
+                    <p style="margin: 0; opacity: 0.7;">Créditos: @item.Creditos</p>
+                </div>
+                <div class="text-end">
+                    <div class="grade-number" style="color: @colorHex;">@item.Nota.ToString("0.0")</div>
+                    <div class="grade-label">Nota Final</div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">No hay registros de notas aún.</div>
+    }
+</div>

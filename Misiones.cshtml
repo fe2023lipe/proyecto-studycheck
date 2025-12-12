@@ -1,0 +1,198 @@
+﻿@using System
+@using WebGestion.Models
+@model List<Examen>
+
+@{
+    ViewData["Title"] = "Misiones Activas";
+    
+    // Separamos la primera misión (la más cercana) del resto
+    var nextMission = Model?.FirstOrDefault();
+    var otherMissions = Model?.Skip(1).ToList();
+}
+
+<style>
+    /* 1. ESTILOS BASE CYBERPUNK */
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        --neon-purple: #b026ff;
+        --neon-cyan: #00f3ff;
+        --neon-green: #00ff41;
+        --neon-pink: #ff0080;
+        --neon-yellow: #fcee0a;
+        --glass: rgba(255, 255, 255, 0.05);
+        --text-white: #ffffff;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-white);
+        font-family: 'Montserrat', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* 2. TARJETA HERO (LA MISIÓN PRINCIPAL) */
+    .hero-mission {
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid var(--neon-pink);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(255, 0, 128, 0.2);
+        backdrop-filter: blur(10px);
+        animation: pulse-border 3s infinite;
+    }
+
+    @@keyframes pulse-border {
+        0% { box-shadow: 0 0 20px rgba(255, 0, 128, 0.2); }
+        50% { box-shadow: 0 0 40px rgba(255, 0, 128, 0.5); }
+        100% { box-shadow: 0 0 20px rgba(255, 0, 128, 0.2); }
+    }
+
+    .hero-label {
+        background: var(--neon-pink);
+        color: white;
+        font-weight: 900;
+        text-transform: uppercase;
+        padding: 5px 15px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-bottom-right-radius: 15px;
+        font-size: 0.9rem;
+    }
+
+    /* 3. TARJETAS SECUNDARIAS */
+    .mission-card {
+        background: var(--glass);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.2s;
+    }
+    .mission-card:hover { transform: translateX(10px); background: rgba(255,255,255,0.1); }
+    
+    .border-cyan { border-left: 4px solid var(--neon-cyan); }
+    .border-green { border-left: 4px solid var(--neon-green); }
+
+    /* TEXTOS */
+    .big-title { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+    .sub-info { font-size: 1.1rem; opacity: 0.9; margin-top: 10px; }
+    
+    /* CUENTA REGRESIVA HERO */
+    .hero-countdown {
+        text-align: right;
+    }
+    .hero-days {
+        font-size: 4rem; 
+        font-weight: 900; 
+        color: var(--neon-pink);
+        text-shadow: 0 0 20px var(--neon-pink);
+        line-height: 1;
+    }
+
+    /* BOTONES */
+    .btn-back {
+        text-decoration: none;
+        color: var(--neon-cyan);
+        font-weight: bold;
+        display: inline-block;
+        transition: 0.3s;
+    }
+    .btn-back:hover { text-shadow: 0 0 10px var(--neon-cyan); transform: translateX(-5px); }
+
+    .btn-new-mission {
+        background: var(--neon-green);
+        color: black;
+        padding: 10px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 900;
+        text-transform: uppercase;
+        box-shadow: 0 0 15px var(--neon-green);
+        transition: 0.3s;
+    }
+    .btn-new-mission:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px var(--neon-green);
+        color: black;
+    }
+
+</style>
+
+<div class="container py-5">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="@Url.Action("Index", "Dashboard")" class="btn-back">← Volver al Panel</a>
+        
+        <a href="@Url.Action("CrearExamen", "Dashboard")" class="btn-new-mission">
+            + Nueva Misión
+        </a>
+    </div>
+
+    @if (nextMission != null)
+    {
+        // Cálculos para la misión principal
+        var diasMain = (nextMission.Fecha - DateTime.Now).TotalDays;
+        var diasEnterosMain = (int)Math.Ceiling(diasMain);
+        string textoUrgencia = diasEnterosMain <= 1 ? "¡ES INMINENTE!" : "DÍAS RESTANTES";
+
+        <div class="hero-mission">
+            <div class="hero-label">⚠️ Objetivo Prioritario</div>
+            
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="big-title">@nextMission.Materia</h1>
+                    <div class="sub-info">
+                        <span style="color: var(--neon-yellow);">📅 @nextMission.Fecha.ToShortDateString()</span> | 
+                        <span>📍 @nextMission.Lugar</span>
+                    </div>
+                    <p class="mt-3 mb-0" style="opacity: 0.7;">📝 Temas: @nextMission.Temas</p>
+                </div>
+                
+                <div class="col-md-4 hero-countdown">
+                    <div class="hero-days">@diasEnterosMain</div>
+                    <div style="letter-spacing: 2px; font-weight: bold;">@textoUrgencia</div>
+                </div>
+            </div>
+        </div>
+
+        @if (otherMissions != null && otherMissions.Any())
+        {
+            <h3 class="mb-4" style="font-weight: 800; color: var(--neon-cyan);">⬇️ Próximos Objetivos</h3>
+            
+            foreach (var ex in otherMissions)
+            {
+                var dias = (int)Math.Ceiling((ex.Fecha - DateTime.Now).TotalDays);
+                string claseBorde = dias <= 15 ? "border-cyan" : "border-green";
+                string colorDias = dias <= 15 ? "var(--neon-cyan)" : "var(--neon-green)";
+
+                <div class="mission-card @claseBorde">
+                    <div>
+                        <h4 style="margin:0; font-weight: 800;">@ex.Materia</h4>
+                        <small style="opacity: 0.7;">@ex.Fecha.ToShortDateString() • @ex.Lugar</small>
+                    </div>
+                    <div class="text-end">
+                        <div style="font-size: 1.5rem; font-weight: 900; color: @colorDias;">@dias</div>
+                        <small style="font-size: 0.7rem; text-transform: uppercase;">Días</small>
+                    </div>
+                </div>
+            }
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h2 style="color: var(--neon-green);">¡MISIÓN CUMPLIDA!</h2>
+            <p>No tienes evaluaciones pendientes. A descansar.</p>
+        </div>
+    }
+
+</div>

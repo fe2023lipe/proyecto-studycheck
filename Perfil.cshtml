@@ -1,0 +1,114 @@
+﻿@using WebGestion.Models
+@model Usuario
+
+@{
+    ViewData["Title"] = "Perfil de Usuario";
+}
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        --neon-purple: #b026ff;
+        --neon-cyan: #00f3ff;
+        --glass: rgba(255, 255, 255, 0.05);
+        --text-main: #ffffff;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        font-family: 'Montserrat', sans-serif;
+        min-height: 100vh;
+    }
+
+    .btn-back {
+        color: var(--neon-cyan);
+        text-decoration: none;
+        border: 1px solid var(--neon-cyan);
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: 0.3s;
+        display:inline-block;
+        margin-bottom: 20px;
+    }
+    .btn-back:hover {
+        background: var(--neon-cyan);
+        color: #000;
+        box-shadow: 0 0 15px var(--neon-cyan);
+    }
+
+    .profile-card {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .profile-img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--neon-purple);
+        box-shadow: 0 0 25px var(--neon-purple);
+        margin-bottom: 25px;
+    }
+
+    .hero-text {
+        font-weight: 900;
+        text-transform: uppercase;
+        background: linear-gradient(to right, #fff, #b026ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .info-label {
+        font-weight: bold;
+        color: var(--neon-cyan);
+        margin-top: 20px;
+        font-size: 1.1rem;
+    }
+    .info-data { font-size: 1.2rem; }
+</style>
+
+<div class="container py-5">
+    <a href="@Url.Action("Index", "Dashboard")" class="btn-back">← Volver al Dashboard</a>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="profile-card text-center">
+                <img src="@Model.FotoPerfilUrl" alt="Foto de Perfil" class="profile-img">
+                
+                <h1 class="hero-text display-4">@Model.Nombre</h1>
+                
+                <div class="row text-start mt-5">
+                    <div class="col-md-6">
+                        <p class="info-label">📅 Fecha de Nacimiento</p>
+                        <p class="info-data">@Model.FechaNacimiento.ToShortDateString() (@Model.Edad años)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="info-label">⚧ Género</p>
+                        <p class="info-data">@Model.Genero</p>
+                    </div>
+                    
+                    <div class="col-12">
+                        <p class="info-label">🚀 Carrera</p>
+                        <p class="info-data">@Model.Carrera?.Especializacion</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="info-label">💡 ¿Por qué esta carrera?</p>
+                        <p class="info-data" style="font-style: italic;">"@Model.DescripcionCarrera"</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

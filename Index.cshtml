@@ -1,0 +1,150 @@
+﻿@using System
+@using WebGestion.Models
+@model Usuario
+
+@{
+    ViewData["Title"] = "Student Hub";
+}
+
+<style>
+    /* CORRECCIÓN: Usamos @@ para evitar errores de compilación */
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+        --neon-purple: #b026ff;
+        --neon-cyan: #00f3ff;
+        --neon-green: #00ff41;
+        --glass: rgba(255, 255, 255, 0.05);
+        --text-main: #ffffff;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        font-family: 'Montserrat', sans-serif;
+        min-height: 100vh;
+    }
+
+    /* ANIMACIONES CON @@ */
+    @@keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .gamer-card {
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        color: white;
+    }
+
+    .gamer-card:hover {
+        transform: scale(1.02);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        cursor: pointer;
+    }
+    
+    .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+    }
+    .card-link:hover { color: inherit; }
+
+    .hero-text {
+        font-weight: 900;
+        text-transform: uppercase;
+        background: linear-gradient(to right, #fff, #b026ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .stat-number { font-size: 4rem; font-weight: 900; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+    
+    .tech-pill { 
+        background: rgba(0,0,0,0.3); 
+        border: 1px solid var(--neon-purple); 
+        color: var(--neon-purple); 
+        padding: 5px 15px; 
+        border-radius: 50px; 
+        display: inline-block; 
+        margin: 5px;
+        font-weight: bold;
+    }
+</style>
+
+@if (Model != null)
+{
+    <div class="container py-5">
+        
+        <a href="@Url.Action("Perfil", "Dashboard")" class="card-link">
+            <div class="gamer-card text-center" style="border: 2px solid var(--neon-purple);">
+                <h1 class="hero-text display-3">@Model.Nombre</h1>
+                <p>Nivel: @(Model.Carrera?.Dificultad ?? "Novato")</p>
+                
+                @if (Model.Carrera is Informatica info) {
+                    <span class="tech-pill">💻 @info.Lenguaje</span>
+                    <span class="tech-pill">🚀 @info.Especializacion</span>
+                }
+                <p class="small mt-3" style="color: var(--neon-cyan);">👉 Clic para ver Perfil</p>
+            </div>
+        </a>
+
+        <div class="row">
+            <div class="col-md-4">
+                <a href="@Url.Action("Calendario", "Dashboard")" class="card-link">
+                    <div class="gamer-card text-center" style="border-bottom: 4px solid #ff0055;">
+                        <h5 class="text-uppercase" style="opacity: 0.7;">Exámenes Totales</h5>
+                        <div class="stat-number" style="color: #ff0055;">@(Model.Examenes?.Count ?? 0)</div>
+                        <p class="small" style="margin-top: -10px;">👉 Ver Calendario</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("Misiones", "Dashboard")" class="card-link">
+                    <div class="gamer-card text-center" style="border-bottom: 4px solid var(--neon-green);">
+                        <h5 class="text-uppercase" style="opacity: 0.7;">Misiones Activas</h5>
+                        <div class="stat-number" style="color: var(--neon-green);">
+                            @(Model.Examenes?.Count(e => e.Fecha >= DateTime.Now) ?? 0)
+                        </div>
+                        <p class="small" style="margin-top: -10px;">👉 Ver Pendientes</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("Evaluaciones", "Dashboard")" class="card-link">
+                    <div class="gamer-card text-center" style="border-bottom: 4px solid var(--neon-purple);">
+                        <h5 class="text-uppercase" style="opacity: 0.7;">Tu Foco</h5>
+                        @if (Model.Objetivos != null && Model.Objetivos.Any()) {
+                            <h3 class="mt-3" style="font-weight: bold;">@Model.Objetivos.First().Descripcion</h3>
+                            <p class="small" style="color: var(--neon-purple); margin-top: 5px;">
+                                👉 Ver Notas
+                            </p>
+                        } else { 
+                            <p class="mt-3">Sin foco actual</p> 
+                        }
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center text-danger mt-5">Error: Datos no cargados.</div>
+}
